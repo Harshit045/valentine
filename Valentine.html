@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+
+
+<style>
+/* ========== BASE ========== */
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Poppins, sans-serif;
+  background: linear-gradient(#ffd6e8, #fff);
+  overflow: hidden;
+  text-align: center;
+  transition: 0.4s;
+}
+
+/* ========== CARD ========== */
+.card {
+  margin: auto;
+  margin-top: 20vh;
+  width: 90%;
+  max-width: 360px;
+  padding: 30px;
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.45);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* ========== BUTTON AREA ========== */
+.buttons {
+  position: relative;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ========== BUTTONS ========== */
+button {
+  padding: 14px 26px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#yes {
+  background: #ff4d88;
+  color: white;
+}
+
+#no {
+  background: #ccc;
+}
+
+/* ========== SHAKE ANIMATION ========== */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+/* ========== POPUP ========== */
+#popup {
+  position: fixed;
+  bottom: 140px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffebf2;
+  padding: 10px 20px;
+  border-radius: 15px;
+  display: none;
+  z-index: 9999;
+}
+/* ===== CONTACT SOCIAL ICONS ===== */
+#contact {
+  position: fixed;
+  bottom: 46px;          /* footer ke upar */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  z-index: 10;
+}
+
+#contact a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#contact img {
+  width: 28px;
+  height: 28px;
+  opacity: 0.75;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#contact img:hover {
+  transform: scale(1.15);
+  opacity: 1;
+}
+
+/* ===== FOOTER ===== */
+#footer {
+  position: fixed;
+  bottom: 14px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+  pointer-events: none;   /* clicks block na ho */
+}
+
+
+/* ========== HEART PARTICLES ========== */
+.heart {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  animation: fall linear;
+}
+
+#themeToggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: white;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 9999;
+}
+
+/* CRAZY MODE */
+body.crazy {
+  background: linear-gradient(#2b1055, #ff4d6d);
+  color: white;
+}
+.teddy {
+  position: fixed;
+  font-size: 48px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.teddy-top {
+  top: 20px;
+  left: 20px;
+}
+
+.teddy-bottom {
+  bottom: 20px;
+  right: 20px;
+}
+body.fade {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#Follow{
+position: fixed;
+  bottom: 90px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+  pointer-events: none;
+    
+
+
+}
+
+
+
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+  <button id="themeToggle">💕 Soft Love</button>
+
+
+
+<div class="card">
+  <h1 id="typeText"></h1>
+
+  <div class="buttons" id="btnArea">
+    <button id="yes" >YES 💕</button>
+    <button id="no">NO 😳</button>
+  </div>
+</div>
+<div class="teddy teddy-top">🧸</div>
+<div class="teddy teddy-bottom">🐻</div>
+
+
+<div id="popup"></div>
+<div id="Follow"> Follow Us On:</div>
+
+<div id="contact">
+  <a href="https://www.instagram.com/harvitron_tech" target="_blank" aria-label="Instagram">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+  </a>
+  <a href="https://www.facebook.com/share/181u6YaW6U/" target="_blank" aria-label="Facebook">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+  </a>
+</div>
+
+<footer id="footer">
+  Crafted with ❤️ by <strong>HARVITRON TECH</strong>
+</footer>
+
+
+<script>
+/* ========== TYPEWRITER ========== */
+const text = "Will you be my Valentine? 🥺💖";
+let ti = 0;
+(function typeWriter(){
+  if (ti < text.length) {
+    document.getElementById("typeText").innerHTML += text.charAt(ti++);
+    setTimeout(typeWriter, 80);
+  }
+})();
+
+/* ========== NO BUTTON LOGIC ========== */
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const area = document.getElementById("btnArea");
+const popup = document.getElementById("popup");
+
+let locked = false;
+let escaped = false;
+let yesScale = 1;
+
+const messages = [
+  "😤 NO not allowed",
+  "🥺 Are you sure?",
+  "😏 Try again",
+  "❤️ Just say YES"
+];
+
+function moveNo() {
+  if (locked) return;
+  locked = true;
+
+  // shake first
+  noBtn.style.animation = "shake 0.3s";
+  setTimeout(() => noBtn.style.animation = "", 300);
+
+  // first escape → convert to absolute without jump
+  if (!escaped) {
+    const rect = noBtn.getBoundingClientRect();
+    const areaRect = area.getBoundingClientRect();
+    noBtn.style.position = "absolute";
+    noBtn.style.left = (rect.left - areaRect.left) + "px";
+    noBtn.style.top  = (rect.top  - areaRect.top)  + "px";
+    escaped = true;
+  }
+
+  const areaRect = area.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+
+  const maxX = areaRect.width - btnRect.width;
+  const maxY = areaRect.height - btnRect.height;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top  = Math.random() * maxY + "px";
+
+  // popup
+  popup.innerText = messages[Math.floor(Math.random()*messages.length)];
+  popup.style.display = "block";
+  clearTimeout(window.popTimer);
+  window.popTimer = setTimeout(() => popup.style.display = "none", 2500);
+
+  // YES grows slowly ❤️
+  yesScale += 0.07;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  setTimeout(() => locked = false, 250);
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* ========== HEART PARTICLES ========== */
+const hearts = ["❤️","💖","💕","💘","💗"];
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = 14 + Math.random()*30 + "px";
+  h.style.animationDuration = 3 + Math.random()*4 + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 7000);
+}, 280);
+
+/* ========== YES CLICK ========== */
+document.addEventListener("DOMContentLoaded", () => {
+  const yesBtn = document.getElementById("yes");
+
+  yesBtn.addEventListener("click", () => {
+    document.body.classList.add("fade");
+    setTimeout(() => {
+      window.location.href = "yes.html";
+    }, 300);
+  });
+});
+
+const toggle = document.getElementById("themeToggle");
+
+toggle.onclick = () => {
+  document.body.classList.toggle("crazy");
+
+  toggle.innerText = document.body.classList.contains("crazy")
+    ? "🔥 Crazy Love"
+    : "💕 Soft Love";
+};
+
+</script>
+
+</body>
+</html>
